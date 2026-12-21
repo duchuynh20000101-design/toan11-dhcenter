@@ -223,10 +223,10 @@ function startRun(cfg,qs){
 }
 function qHead(it,idx,showSt){
   const q=it.q;
-  return `<div class="qh"><b>Câu ${idx+1}</b>${tag(q.lv)}<span>${q.type==='mcq'?'Trắc nghiệm':q.type==='tf'?'Đúng/Sai':'Trả lời ngắn'}</span><span>· Nguồn: ${esc(q.src)}</span></div>`;
+  return `<div class="qh"><b>${q.no?esc(q.no):'Câu '+(idx+1)}</b>${tag(q.lv)}<span>${q.type==='mcq'?'Trắc nghiệm':q.type==='tf'?'Đúng/Sai':'Trả lời ngắn'}</span><span>· Nguồn: ${esc(q.src)}</span></div>`;
 }
 function qBody(it,idx){
-  const q=it.q;let h=`<div class="qtext">${q.q}</div>`;
+  const q=it.q;let h=`<div class="qtext">${q.q}</div>${q.fig?`<div class="qfig">${q.fig}</div>`:''}`;
   if(q.type==='mcq'){
     h+='<div class="opts">'+it.perm.map((oi,k)=>`<label class="opt" data-k="${k}"><input type="radio" name="q${idx}" value="${k}"><span class="l">${LET[k]}.</span><span>${q.o[oi]}</span></label>`).join('')+'</div>';
   }else if(q.type==='tf'){

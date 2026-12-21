@@ -148,3 +148,6 @@ textarea{font:inherit;padding:8px;border:1px solid var(--line);border-radius:10p
 @media (max-width:760px){.bottomnav a span{font-size:11px}}
 .badge.ext{display:inline-block;background:#fef3c7;color:#92400e;border-radius:20px;padding:1px 10px;font-size:12px;margin-bottom:4px}
 .basics{border-left:4px solid #22c55e}
+
+.qfig{margin:8px 0;text-align:center}.qfig svg{max-width:100%;height:auto;max-height:260px}
+
