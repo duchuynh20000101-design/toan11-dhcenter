@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập Toán 11 – ANH GIÁO ĐỨC · DH CENTER</title>
+<meta name="description" content="Website ôn tập Toán 11 học kỳ 1: lý thuyết, công thức, phương pháp giải, ví dụ, bài tập tự luyện có đáp án – DH CENTER.">
+<link rel="stylesheet" href="katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><p style="padding:20px">Website cần bật JavaScript để hoạt động.</p></noscript>
+<header class="top">
+  <button id="menuBtn" class="iconbtn" aria-label="Mở menu chương và bài" aria-expanded="false">☰</button>
+  <a class="brand" href="#/" aria-label="Về trang chủ">
+    <span class="brand3d" aria-hidden="true"><span class="b3">ANH GIÁO ĐỨC</span></span>
+    <span class="sr">ANH GIÁO ĐỨC</span>
+    <small>DH CENTER · Toán 11</small>
+  </a>
+  <div class="searchbox">
+    <input id="q" type="search" placeholder="Tìm kiến thức: ví dụ “cấp số nhân”, “trung vị”…" autocomplete="off" aria-label="Tìm kiếm kiến thức">
+    <div id="sres" class="sres" hidden></div>
+  </div>
+  <nav class="topnav">
+    <a href="#/" class="homebtn">🏠 Trang chủ</a>
+    <a href="#/practice">✍️ Luyện tập</a>
+    <a href="#/errorbook">📕 Error Book</a><a href="#/path">🧭 Lộ trình</a><a href="#/stats">📊 Thống kê</a>
+  </nav>
+</header>
+<div class="progress" title="Tiến độ học tập"><div id="gprog" style="width:0%"></div></div>
+<div class="layout">
+  <aside id="side" class="side" aria-label="Menu chương và bài"></aside>
+  <div id="scrim" class="scrim" hidden></div>
+  <main id="main" tabindex="-1"></main>
+</div>
+<footer class="foot">© ANH GIÁO ĐỨC · DH CENTER — Ôn tập Toán 11 HK1 · Phiên bản 1.4.4 · <a href="#/about">Giới hạn &amp; nguồn tài liệu</a></footer>
+<nav class="bottomnav" aria-label="Điều hướng nhanh">
+  <a href="#/">🏠<span>Trang chủ</span></a>
+  <a href="#/practice">✍️<span>Luyện tập</span></a>
+  <a href="#/errorbook">📕<span>Sổ lỗi</span></a><a href="#/path">🧭<span>Lộ trình</span></a><a href="#/stats">📊<span>Thống kê</span></a>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="katex.min.js"></script>
+<script src="auto-render.min.js"></script>
+<script src="lessons.js"></script>
+<script src="lessons_extra.js"></script>
+<script src="questions.js"></script>
+<script src="questions_b.js"></script>
+<script src="questions_c.js"></script>
+<script src="questions_d.js"></script>
+<script src="kinds.js"></script>
+<script src="approvals.js"></script>
+<script src="app.js"></script>
+<script src="modules.js"></script>
+<script>if(window.T11&&T11.app)T11.app.start();</script>
+</body>
+</html>
