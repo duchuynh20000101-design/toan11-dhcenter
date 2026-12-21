@@ -151,3 +151,5 @@ textarea{font:inherit;padding:8px;border:1px solid var(--line);border-radius:10p
 
 .qfig{margin:8px 0;text-align:center}.qfig svg{max-width:100%;height:auto;max-height:260px}
 
+
+.qtext table.dt{border-collapse:collapse;margin:8px 0;max-width:100%;display:block;overflow-x:auto}.qtext table.dt td,.qtext table.dt th{border:1px solid #888;padding:3px 8px;text-align:center}
