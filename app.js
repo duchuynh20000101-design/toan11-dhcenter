@@ -57,7 +57,7 @@ function pctDone(){return Math.round(100*T.lessons.filter(l=>S.done[l.id]).lengt
 
 /* ---------- khung: sidebar, tiến độ ---------- */
 function renderSide(cur){
-  let h='<a href="#/" class="'+(cur==='home'?'on':'')+'">🏠 Trang chủ</a><a href="#/practice" class="'+(cur==='practice'?'on':'')+'">✍️ Luyện tập</a><a href="#/errorbook" class="'+(cur==='errorbook'?'on':'')+'">📕 DH Error Book</a><a href="#/path" class="'+(cur==='path'?'on':'')+'">🧭 DH Learning Path</a><a href="#/stats" class="'+(cur==='stats'?'on':'')+'">📊 DH Student Analytics</a><a href="#/exams" class="'+(cur==='exams'?'on':'')+'">📝 Luyện đề</a><a href="#/history">🕘 Lịch sử làm bài</a><a href="#/school" class="'+(cur==='school'?'on':'')+'">🏫 Học sinh – Giáo viên</a><a href="#/review" class="'+(cur==='review'?'on':'')+'">🧑‍🏫 Duyệt đáp án (GV)</a>';
+  let h='<a href="#/" class="'+(cur==='home'?'on':'')+'">🏠 Trang chủ</a><a href="#/practice" class="'+(cur==='practice'?'on':'')+'">✍️ Luyện tập</a><a href="#/errorbook" class="'+(cur==='errorbook'?'on':'')+'">📕 DH Error Book</a><a href="#/path" class="'+(cur==='path'?'on':'')+'">🧭 DH Learning Path</a><a href="#/stats" class="'+(cur==='stats'?'on':'')+'">📊 DH Student Analytics</a><a href="#/exams" class="'+(cur==='exams'?'on':'')+'">📝 Luyện đề</a><a href="#/history">🕘 Lịch sử làm bài</a><a href="#/school" class="'+(cur==='school'?'on':'')+'">🏫 Gửi kết quả cho GV</a>';
   T.chapters.forEach(c=>{
     h+=`<h4>Chương ${c.n}. ${esc(c.title)}</h4>`;
     lessonsOf(c.id).forEach(l=>{h+=`<a href="#/lesson/${l.id}" class="${cur===l.id?'on':''}">Bài ${l.n}. ${esc(l.title.length>46?l.title.slice(0,44)+'…':l.title)}${S.done[l.id]?'<span class="tick">✓</span>':''}</a>`;});

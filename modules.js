@@ -152,87 +152,19 @@ EXTRA.assign=function(a){
 };
 EXTRA.school=function(){
   const st=S();
-  let h=`<h1>🏫 Học sinh – Giáo viên</h1>
-  <div class="card warn"><b>Giới hạn quan trọng:</b> website này là HTML tĩnh, <b>không có đăng nhập, không có phân quyền, không có máy chủ</b>. Mọi dữ liệu nằm trong trình duyệt của em. Các công cụ bên dưới chỉ là cách trao đổi dữ liệu <b>thủ công qua file/liên kết</b>; chúng <b>không</b> thay thế tài khoản và không bảo mật. Mọi người có file/liên kết đều xem được nội dung của nó.</div>
-  <div class="card" style="overflow-x:auto"><h3 style="margin-top:0">Chức năng nào làm được ở bản tĩnh, chức năng nào cần backend</h3><table class="hist"><tr><th>Chức năng</th><th>Hiện trạng</th></tr>
-  <tr><td>Dữ liệu riêng của từng học sinh</td><td>Có, nhưng chỉ <b>theo từng trình duyệt/thiết bị</b> (localStorage)</td></tr>
-  <tr><td>Tài khoản học sinh / giáo viên, phân quyền</td><td><b>Cần backend</b> (Google Apps Script + Google Sheets hoặc máy chủ riêng). Chưa có.</td></tr>
-  <tr><td>Giáo viên theo dõi tiến độ tự động</td><td><b>Cần backend</b>. Tạm thời: học sinh xuất file kết quả → giáo viên nạp vào công cụ bên dưới.</td></tr>
-  <tr><td>Giao bài</td><td>Tạm thời: liên kết chứa danh sách câu (bên dưới). Giao theo lớp/hạn nộp/đếm người đã làm: <b>cần backend</b>.</td></tr>
-  <tr><td>Đồng bộ nhiều thiết bị, lưu lâu dài</td><td><b>Cần backend</b></td></tr></table>
-  <p class="muted">Thiết kế backend dự kiến (Apps Script + Sheets): xem file <code>docs/BACKEND_DESIGN.md</code> trong gói phát hành. Chưa triển khai.</p></div>
-  <div class="card form"><h3 style="margin-top:0">A. Dành cho học sinh: xuất kết quả</h3><label for="nm">Tên hiển thị (chỉ lưu trong trình duyệt, ghi vào file xuất)</label><input id="nm" type="text" maxlength="60" value="${esc((st.profile&&st.profile.name)||'')}" placeholder="Ví dụ: Nguyễn Văn A – 11A1">
+  let h=`<h1>🏫 Gửi kết quả cho giáo viên</h1>
+  <div class="card warn">Kết quả học tập chỉ lưu trên trình duyệt của em. Muốn gửi cho giáo viên: nhập tên, bấm <b>Xuất kết quả (.json)</b> rồi gửi tệp đó cho thầy/cô (Zalo, email).</div>
+  <div class="card form"><h3 style="margin-top:0">Xuất kết quả</h3><label for="nm">Tên hiển thị (chỉ lưu trong trình duyệt, ghi vào file xuất)</label><input id="nm" type="text" maxlength="60" value="${esc((st.profile&&st.profile.name)||'')}" placeholder="Ví dụ: Nguyễn Văn A – 11A1">
   <div class="row"><button class="btn" id="exJ">⬇ Xuất kết quả (.json)</button><button class="btn sec" id="exC">⬇ Xuất lịch sử (.csv)</button></div></div>
-  <div class="card form"><h3 style="margin-top:0">B. Dành cho giáo viên: tổng hợp file của học sinh</h3><p class="muted">Chọn nhiều file .json do học sinh xuất. Dữ liệu chỉ được đọc trong trình duyệt này, không tải lên đâu cả.</p><input id="imp" type="file" accept=".json,application/json" multiple><div id="impRes"></div></div>
-  <div class="card form"><h3 style="margin-top:0">C. Dành cho giáo viên: tạo liên kết bài giao</h3>
-  <label for="asT">Tiêu đề</label><input id="asT" type="text" maxlength="80" value="Bài ôn tập">
-  <label for="asS">Phạm vi</label><select id="asS">${T.lessons.map(l=>`<option value="${l.id}">Bài ${l.n}. ${esc(l.title.slice(0,48))}</option>`).join('')}</select>
-  <label for="asN">Số câu</label><input id="asN" type="number" min="1" max="60" value="10">
-  <label>Chế độ</label><div><label class="chk"><input type="radio" name="asM" value="practice" checked> Luyện tập</label><label class="chk"><input type="radio" name="asM" value="exam"> Kiểm tra</label></div>
-  <label for="asMin">Phút (0 = không giới hạn)</label><input id="asMin" type="number" min="0" max="180" value="0">
-  <div class="row"><button class="btn" id="asMk">Tạo liên kết</button></div><textarea id="asOut" rows="3" readonly style="width:100%;margin-top:8px"></textarea><p class="muted">Dán liên kết này cho học sinh (Zalo, email). Liên kết chỉ mã hóa danh sách mã câu hỏi; hãy gửi kèm đường dẫn trang web nếu mở từ file.</p></div>`;
+`;
   return {cur:'school',html:h,after:()=>{
     $('#nm').onchange=()=>{S().profile=S().profile||{};S().profile.name=$('#nm').value.trim();A.save();toast('Đã lưu tên.');};
     $('#exJ').onclick=()=>{S().profile=S().profile||{};S().profile.name=$('#nm').value.trim();A.save();download('ket_qua_toan11_'+Date.now()+'.json',JSON.stringify(exportData(),null,1));};
     $('#exC').onclick=()=>{const rows=[['thoi_gian','pham_vi','che_do','tong_cau','dung','diem_10','giay','dau_vao']].concat(S().history.map(r=>[new Date(r.ts).toISOString(),r.label,r.mode,r.total,r.correct,r.score10,r.sec,r.placement?1:0]));download('lich_su_toan11.csv','﻿'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv');};
-    $('#imp').onchange=async e=>{
-      const out=[];
-      for(const f of e.target.files){try{const j=JSON.parse(await f.text());if(j.app!=='DHC-T11'||!j.qs)throw 0;out.push(j);}catch(x){out.push({bad:f.name});}}
-      $('#impRes').innerHTML=`<div style="overflow-x:auto"><table class="hist"><tr><th>Học sinh</th><th>Xuất lúc</th><th>Số bài</th><th>Điểm TB</th><th>Lượt trả lời</th><th>Tỉ lệ đúng</th><th>Bài yếu (đủ dữ liệu, &lt;50%)</th></tr>`+out.map(j=>{
-        if(j.bad)return `<tr><td colspan="7">Không đọc được file: ${esc(j.bad)}</td></tr>`;
-        const per={};let n=0,ok=0;for(const id in j.qs){const q=QUES[id];if(!q)continue;const e=j.qs[id];n+=e.n;ok+=e.ok;const p=per[q.lesson]||(per[q.lesson]={n:0,ok:0});p.n+=e.n;p.ok+=e.ok;}
-        const weak=Object.keys(per).filter(l=>per[l].n>=MIN_N&&per[l].ok/per[l].n<0.5).map(l=>'Bài '+LESSON[l].n).join(', ')||'–';
-        const hs=j.history||[];const av=hs.length?hs.reduce((a,r)=>a+r.score10,0)/hs.length:null;
-        return `<tr><td>${esc(j.name||'(không tên)')}</td><td>${fmtDate(j.exportedAt)}</td><td>${hs.length}</td><td>${av==null?'–':av.toFixed(2).replace('.',',')}</td><td>${n}</td><td>${n?pc(ok/n):'–'}</td><td>${esc(weak)}</td></tr>`;}).join('')+`</table></div><p class="muted">Không có xác thực: tên do học sinh tự nhập và file có thể bị sửa.</p>`;
-    };
-    $('#asMk').onclick=()=>{
-      const l=$('#asS').value,n=Math.min(60,Math.max(1,parseInt($('#asN').value,10)||10));
-      const qs=shuffle(qOfLesson(l)).slice(0,n);
-      const o={t:$('#asT').value.trim()||'Bài giao',q:qs.map(q=>q.id),m:document.querySelector('input[name=asM]:checked').value,min:parseInt($('#asMin').value,10)||0};
-      const base=location.href.split('#')[0];
-      $('#asOut').value=base+'#/assign/'+b64e(o);
-    };
   }};
 };
-/* ===== TRANG DUYỆT ĐÁP ÁN CHO GIÁO VIÊN (lưu cục bộ, không phải đăng nhập) ===== */
+/* v1.6.2: trang duyệt đáp án, tổng hợp file học sinh và tạo liên kết bài giao đã chuyển sang công cụ riêng của giáo viên (không công khai). */
 EXTRA.review=function(){
-  const KEY='dhc_t11_review';
-  const load=()=>T.reviewAll();
-  const put=r=>localStorage.setItem(KEY,JSON.stringify(r));
-  const R=load();
-  const cnt={APPROVED:0,REJECTED:0};T.questions.forEach(q=>{const r=R[q.id];if(r&&cnt[r.st]!=null)cnt[r.st]++;});
-  const pending=T.questions.length-cnt.APPROVED-cnt.REJECTED;
-  const html=`<h1>🧑‍🏫 Duyệt đáp án (giáo viên)</h1>
-  <div class="card warn">Trang này lưu quyết định duyệt <b>trên trình duyệt của máy này</b> và xuất ra file; không có đăng nhập nên <b>không chứng minh ai là người duyệt</b>. Chỉ bấm "Duyệt" sau khi chính thầy/cô đã tự kiểm tra đáp án.</div>
-  <div class="card"><b>${cnt.APPROVED}</b> đã duyệt · <b>${cnt.REJECTED}</b> cần sửa · <b>${pending}</b> chờ duyệt / ${T.questions.length}.
-  <div class="row" style="margin-top:8px"><label>Tên người duyệt <input id="rvBy" value="${esc(localStorage.getItem('dhc_t11_rvby')||'')}" placeholder="vd: Thầy Đức"></label>
-  <label>Bài <select id="rvL"><option value="">Tất cả</option>${T.lessons.map(l=>`<option value="${l.id}">Bài ${l.n}</option>`).join('')}</select></label>
-  <label>Trạng thái <select id="rvS"><option value="P">Chờ duyệt</option><option value="A">Đã duyệt</option><option value="R">Cần sửa</option><option value="">Tất cả</option></select></label>
-  <label>Hiển thị tối đa <select id="rvN"><option>20</option><option>50</option><option>100</option></select></label></div>
-  <div class="row"><button class="btn sec" id="rvExp">⬇ Xuất kết quả duyệt (JSON)</button><label class="btn sec" style="cursor:pointer">⬆ Nhập file duyệt<input type="file" id="rvImp" accept=".json" hidden></label></div></div>
-  <div id="rvList"></div>`;
-  const after=()=>{
-    const draw=()=>{
-      const R=load(),l=$('#rvL').value,st=$('#rvS').value,n=+$('#rvN').value;
-      const sOf=q=>{const r=R[q.id];return r?(r.st==='APPROVED'?'A':r.st==='REJECTED'?'R':'P'):'P';};
-      const list=T.questions.filter(q=>(!l||q.lesson===l)&&(!st||sOf(q)===st));
-      $('#rvList').innerHTML=`<p class="muted">Có ${list.length} câu phù hợp, hiển thị ${Math.min(n,list.length)}.</p>`+list.slice(0,n).map(q=>{const r=R[q.id]||{};return `<div class="card" data-id="${q.id}">
-        <div><b>${q.id}</b> · Bài ${LESSON[q.lesson].n} · ${typeName(q)} · ${esc(q.kind||'')} · nguồn ${esc(q.src||'')}</div>
-        <div class="qtext">${q.q}${q.type==='mcq'||q.type==='tf'?'<ol type="'+(q.type==='mcq'?'A':'a')+'">'+q.o.map(o=>`<li>${o}</li>`).join('')+'</ol>':''}</div>
-        <p><b>Đáp án hiện có:</b> ${correctText(q,[0,1,2,3])}</p>
-        <details><summary>Lời giải</summary><div class="sol">${q.sol}</div></details>
-        <div class="row" style="margin-top:6px"><button class="btn ok" data-a="A">✔ Duyệt</button><button class="btn sec" data-a="R">✖ Cần sửa</button><button class="btn sec" data-a="P">↺ Bỏ duyệt</button><input class="rvnote" placeholder="Ghi chú (vd: đáp án đúng là…)" value="${esc(r.note||'')}" style="flex:1;min-width:160px"> ${r.st?`<span class="pill ${r.st==='APPROVED'?'good':'weak'}">${r.st==='APPROVED'?'Đã duyệt':'Cần sửa'}</span>`:''}</div></div>`;}).join('');
-      typeset($('#rvList'));
-      $$('#rvList .card').forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{
-        const R2=load(),id=c.dataset.id,a=b.dataset.a,note=$('.rvnote',c).value.trim();
-        const by=$('#rvBy').value.trim();localStorage.setItem('dhc_t11_rvby',by);
-        if(a==='P')delete R2[id];else R2[id]={st:a==='A'?'APPROVED':'REJECTED',note,by,ts:Date.now()};
-        put(R2);location.hash='#/review';A.route();}));
-    };
-    ['rvL','rvS','rvN'].forEach(i=>$('#'+i).onchange=draw);draw();
-    $('#rvExp').onclick=()=>{const blob=new Blob([JSON.stringify({schema:1,app:'DHC-T11-REVIEW',version:'1.3.1',ts:Date.now(),reviews:load()},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dhc_t11_duyet_dap_an.json';a.click();};
-    $('#rvImp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(tx=>{try{const d=JSON.parse(tx);if(d.app!=='DHC-T11-REVIEW'||!d.reviews)throw 0;const R2=load();Object.keys(d.reviews).forEach(k=>{if(QUES[k])R2[k]=d.reviews[k];});put(R2);toast('Đã nhập file duyệt.');A.route();}catch(x){toast('File không đúng định dạng.');}});};
-  };
-  return {html,cur:'review',after};
+  return {cur:'home',html:'<h1>Trang không còn ở đây</h1><div class="card"><p>Trang này dành cho giáo viên và đã được chuyển sang công cụ riêng của giáo viên.</p><p><a class="btn" href="#/">Về trang chủ</a></p></div>'};
 };
 })();
